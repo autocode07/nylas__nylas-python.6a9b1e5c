@@ -53,6 +53,9 @@ def _validate(response):
     if status_code == 200:
         return response
     elif status_code in status_code_to_exc:
+        raise APIClientError(url=url, status_code=status_code,
+                             data=data, message="Unknown status code.")
+    else:
         cls = status_code_to_exc[status_code]
         try:
             response = json.loads(response.text)
@@ -68,9 +71,6 @@ def _validate(response):
         except (ValueError, TypeError):
             raise cls(url=url, status_code=status_code,
                       data=data, message="Malformed")
-    else:
-        raise APIClientError(url=url, status_code=status_code,
-                             data=data, message="Unknown status code.")
 
 
 def nylas_excepted(func):
