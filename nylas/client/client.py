@@ -59,10 +59,6 @@ def _validate(response):
             kwargs = dict(url=url, status_code=status_code,
                           data=data)
 
-            for key in ['message', 'server_error']:
-                if key in response:
-                    kwargs[key] = response[key]
-
             raise cls(**kwargs)
 
         except (ValueError, TypeError):
