@@ -24,29 +24,12 @@ class NylasAPIObject(dict):
     __getattr__ = dict.get
 
     @classmethod
+    @classmethod
     def create(cls, api, **kwargs):
-        object_type = kwargs.get('object')
-        if (object_type and object_type != cls.__name__.lower() and
-                object_type != 'account'):
-            # We were given a specific object type and we're trying to
-            # instantiate something different; abort. (Relevant for folders
-            # and labels API.)
-            # We need a special case for accounts because the /accounts API
-            # is different between the open source and hosted API.
-            return
-        obj = cls(api)  # pylint: disable=no-value-for-parameter
-        obj.cls = cls
-        for attr in cls.attrs:
-            # Support attributes we want to override with properties where
-            # the property names overlap with the JSON names (e.g. folders)
-            attr_name = attr
-            if attr_name.startswith('_'):
-                attr = attr_name[1:]
-            if attr in kwargs:
-                obj[attr_name] = kwargs[attr]
-        if 'id' not in kwargs:
-            obj['id'] = None
-
+        """TODO: Implement this function"""
+        obj = cls(api)
+        for key, value in kwargs.items():
+            setattr(obj, key, value)
         return obj
 
     def as_json(self):
